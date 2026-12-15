@@ -54,6 +54,7 @@ layout: home.njk
       <div><b>{{ n }}</b><span>{{ n | mnozina("izid","izida","izidi","izidov") }} v katalogu</span></div>
       <div><b>{{ ni }}</b><span>{{ ni | mnozina("izvajalec ali zasedba","izvajalca in zasedbi","izvajalci in zasedbe","izvajalcev in zasedb") }}</span></div>
       {% if site.stevilo_koncertov %}<div><b>{{ site.stevilo_koncertov }}</b><span>koncertov</span></div>{% endif %}
+      {% if site.stevilo_predvajanj %}<div><b>{{ site.stevilo_predvajanj }}</b><span>{{ site.opis_predvajanj or "predvajanj" }}</span></div>{% endif %}
     </div>
   </section>
 
