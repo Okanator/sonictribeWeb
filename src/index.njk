@@ -48,9 +48,9 @@ layout: home.njk
     <span class="tag">Kaj smo naredili</span>
     <h2 class="h h2 under">Številke govorijo zase.</h2>
     <div class="stats">
-      <div><b>{{ collections.izidi | stevilo_izvajalcev }}</b><span>izvajalcev, s katerimi smo sodelovali</span></div>
+      {% set ni = collections.izidi | stevilo_izvajalcev %}<div><span>Sodelovali smo&nbsp;{{ ni | predlog_sz }}</span><b>{{ ni }}</b><span>{{ ni | mnozina("izvajalcem","izvajalcema","izvajalci","izvajalci") }}</span></div>
       {% if site.stevilo_kampanj %}<div><b>{{ site.stevilo_kampanj }}</b><span>{{ site.stevilo_kampanj | int | mnozina("izvedena kampanja","izvedeni kampanji","izvedene kampanje","izvedenih kampanj") }}</span></div>{% endif %}
-      {% if site.stevilo_koncertov %}<div><b>{{ site.stevilo_koncertov }}</b><span>bookiranih koncertov do zdaj</span></div>{% endif %}
+      {% if site.stevilo_koncertov %}<div><b>{{ site.stevilo_koncertov }}</b><span>bookiranih koncertov</span></div>{% endif %}
       {% if site.stevilo_predvajanj %}<div><b>{{ site.stevilo_predvajanj }}</b><span>{{ site.opis_predvajanj or "predvajanj" }}</span></div>{% endif %}
     </div>
   </section>

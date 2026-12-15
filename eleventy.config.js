@@ -57,6 +57,12 @@ export default function (eleventyConfig) {
     const m = n % 100;
     return m === 1 ? ena : m === 2 ? dva : m === 3 || m === 4 ? tri : pet;
   });
+  // Predlog pred številom: s 13 (trinajstimi), z 18 (osemnajstimi); velja do 199
+  eleventyConfig.addFilter("predlog_sz", (n) => {
+    if (n >= 100) return "s";
+    const prva = n % 10 || Math.floor(n / 10);
+    return prva >= 3 && prva <= 7 ? "s" : "z";
+  });
   // 040 417 918 → +38640417918
   eleventyConfig.addFilter("tel", (t) => {
     const s = String(t || "").replace(/[^\d+]/g, "");
