@@ -1,57 +1,109 @@
 ---
-layout: base.njk
-title: "SonicTribe – glasbena agencija 360°"
-pageCss: /css/motion.css
-scripts: ["/js/site.js", "/js/lenis.min.js", "/js/motion.js"]
+layout: home.njk
 ---
-<header class="st-hd"><div class="st-hd-in"><div class="st-radio-pill"><span class="st-radio-dot"></span><a href="#" class="st-radio-art" aria-label="Podrobnosti o skladbi"></a><div class="st-radio-txt"><span class="st-radio-name">SonicTribe Radio</span><span class="st-radio-now">Celoten katalog, naključno</span></div><a href="#" class="st-radio-btn" aria-label="Predvajaj radio">▶</a></div><div class="st-hd-soc">{% set so = site.socialna_omrezja %}{% if so.instagram %}<a href="{{ so.instagram }}" target="_blank" rel="noopener" aria-label="Instagram" class="st-soc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a>{% endif %}{% if so.facebook %}<a href="{{ so.facebook }}" target="_blank" rel="noopener" aria-label="Facebook" class="st-soc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.6-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></a>{% endif %}{% if so.youtube %}<a href="{{ so.youtube }}" target="_blank" rel="noopener" aria-label="YouTube" class="st-soc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15.1V8.9l5.2 3.1-5.2 3.1z"/></svg></a>{% endif %}</div><div class="st-np" aria-hidden="true"><div class="st-np-art"></div><div class="st-np-body"><p class="st-np-label">Zdaj na SonicTribe Radiu</p><p class="st-np-title">—</p><p class="st-np-artist">—</p><p class="st-np-meta"><span>—</span> · <span>—</span></p><div class="st-np-links"><a href="#" class="st-np-link" data-svc="spotify">Spotify</a><a href="#" class="st-np-link" data-svc="apple">Apple Music</a><a href="#" class="st-np-link" data-svc="youtube">YouTube</a><a href="#" class="st-np-link" data-svc="deezer">Deezer</a><a href="#" class="st-np-link" data-svc="tidal">Tidal</a></div><div class="st-vol"><button type="button" class="st-vol-mute" aria-label="Utišaj">🔊</button><input type="range" class="st-vol-range" min="0" max="1" step="0.01" value="1" aria-label="Glasnost"></div><p class="st-np-next-h">Naslednja</p><div class="st-np-next"></div><p class="st-np-history-h">Pravkar predvajano</p><div class="st-np-history"></div></div></div><a href="#" class="st-burger" aria-expanded="false" aria-label="Odpri meni"><span class="st-burger-line"></span><span class="st-burger-line"></span><span class="st-burger-line"></span></a></div></header><section class="st-hx" id="360">
-  <div class="st-hx-bg" style="background-image:url('{{ site.uvod.slika }}')"></div>
-  <div class="st-hx-shade"></div>
-  <div class="st-wrap st-hx-in">
-    <img src="/img/brand/sonictribe-logo-white.png" alt="SonicTribe" class="st-hx-logo">
-    <h1 class="st-hx-h">{{ site.uvod.naslov }}</h1>
-    <p class="st-hx-p">{{ site.opis }}</p>
-    <div class="st-hx-btns">
-      <a href="#storitev-1" class="st-btn st-btn-light">{{ site.uvod.gumb_dogodek }}</a>
-      <a href="#storitev-2" class="st-btn st-btn-ghost">{{ site.uvod.gumb_kampanja }}</a>
+{% set so = site.socialna_omrezja %}{% set u = site.uvod %}{% set mf = site.manifest %}{% set trgovina = "https://sonictribe-shop.sumupstore.com" %}
+{%- set meni = [["#storitve","Storitve"],["#izidi","Izidi"],["#videospoti","Videospoti"],["#pleme","Pleme"],["#trgovina","Merch"],["#kontakt","Kontakt"]] -%}
+<header class="topbar">
+  <div class="wrap nav">
+    <a href="#top" class="logo-img" aria-label="SonicTribe – na vrh"><img src="/img/brand/sonictribe-logo-black.png" alt="SonicTribe"></a>
+    <nav class="menu" id="meni" aria-label="Glavni meni">{% for m in meni %}<a href="{{ m[0] }}">{{ m[1] }}</a>{% endfor %}</nav>
+    <a href="mailto:booking@sonictribe.net" class="btn r">Booking</a>
+    <button type="button" class="burger" aria-controls="meni" aria-expanded="false">Meni</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <h1 class="h hl">{{ u.naslov }}{% if u.naslov_rdece %}<br><span class="red">{{ u.naslov_rdece }}</span>{% endif %}</h1>
+    <div class="rest">
+      {% if u.podnaslov %}<div class="sub">{{ u.podnaslov }}</div>{% endif %}
+      <p>{{ u.besedilo }}</p>
+      <div class="cta"><a href="/storitve/{{ site.storitve[0].slug }}/" class="btn k">{{ u.gumb_dogodek }}</a><a href="#storitve" class="btn o">{{ u.gumb_kampanja }}</a></div>
+      <p class="reach">Že veste, da sodimo skupaj? Pišite na <a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>{% if u.telefon %} ali pokličite <a href="tel:{{ u.telefon | tel }}">{{ u.telefon }}</a>{% endif %}.</p>
+    </div>
+    <div class="disc">
+      <div class="ring"><img src="{{ u.slika }}" alt="Koncert Batista Cadillac v Križankah" fetchpriority="high"></div>
+      <img class="logo-w" src="/img/brand/sonictribe-logo-white.png" alt="" aria-hidden="true">
+      {% if u.zig %}<div class="stamp">{{ u.zig }}</div>{% endif %}
+    </div>
+  </section>
+  {% set besede = ["Koncerti","Booking","Management","PR","Izidi","Kampanje","Merch"] %}
+  <div class="mq" aria-hidden="true"><div>{% for k in [1,2,3,4] %}{% for w in besede %}<span>{{ w }}</span><span>✕</span>{% endfor %}{% endfor %}</div></div>
+
+  <section class="band dark">
+    <div class="wrap">
+      <h2 class="h h2">{{ mf.naslov }}{% if mf.naslov_rdece %}<br><span class="red">{{ mf.naslov_rdece }}</span>{% endif %}</h2>
+      <div class="cols"><div>{{ mf.levo | md | safe }}</div><div class="bar">{{ mf.desno | md | safe }}</div></div>
+      {% if mf.zakljucek or mf.zakljucek_rdece %}<p class="h closing">{{ mf.zakljucek }} <span class="red">{{ mf.zakljucek_rdece }}</span></p>{% endif %}
+    </div>
+  </section>
+
+  <section class="band wrap" id="storitve">
+    <span class="tag">Kaj delamo</span>
+    <h2 class="h h2 under">{{ site.storitve_naslov }}</h2>
+    <div class="svc">{% for s in site.storitve %}
+      <a class="box" href="/storitve/{{ s.slug }}/"><h3>{{ s.naslov }}</h3><p>{{ s.opis }}</p><span class="go">Več</span></a>{% endfor %}
+    </div>
+  </section>
+
+  {% set n = collections.izidi.length %}{% set ni = collections.izidi | stevilo_izvajalcev %}
+  <section class="band wrap flush">
+    <span class="tag">V številkah</span>
+    <h2 class="h h2 under">Katalog SonicTribe</h2>
+    <div class="stats">
+      <div><b>{{ n }}</b><span>{{ n | mnozina("izid","izida","izidi","izidov") }} v katalogu</span></div>
+      <div><b>{{ ni }}</b><span>{{ ni | mnozina("izvajalec ali zasedba","izvajalca in zasedbi","izvajalci in zasedbe","izvajalcev in zasedb") }}</span></div>
+    </div>
+  </section>
+
+  <section class="band wrap flush" id="sodelovali">
+    <span class="tag">Sodelovali smo z</span>
+    <p class="h big">{{ site.partnerji | join(", ") }}. {% if site.partnerji_dodatek %}<span class="red">{{ site.partnerji_dodatek }}</span>{% endif %}</p>
+  </section>
+
+  <section class="band wrap flush" id="izidi">
+    <div class="head"><h2 class="h h2">Najnovejši izidi</h2><a class="btn o" href="/storitve/izidi/">Ves katalog →</a></div>
+    <div class="rel">{% for r in collections.izidi | head(4) %}
+      <a class="box" href="{{ r.data.povezava or r.data.apple_music or '/storitve/izidi/' }}"{% if r.data.povezava or r.data.apple_music %} target="_blank" rel="noopener"{% endif %}>{% if r.data.naslovnica %}<img src="{{ r.data.naslovnica }}" alt="{{ r.data.izvajalec }} – {{ r.data.title }}" loading="lazy">{% endif %}<b>{{ r.data.title }}</b><span>{{ r.data.izvajalec }}</span><em>{{ r.data.tip }} · {{ (r.data.datum | ymd).slice(0, 4) }}</em></a>{% endfor %}
+    </div>
+  </section>
+
+  <section class="band wrap flush" id="videospoti">
+    <h2 class="h h2 center">Videospoti</h2>
+    <div class="vids">{% for v in collections.videospoti | head(6) %}{% set id = v.data.youtube | ytid %}
+      <div class="box vid"><button type="button" class="yt" data-yt="{{ id }}" aria-label="Predvajaj videospot {{ v.data.izvajalec }} – {{ v.data.title }}"><img src="https://i.ytimg.com/vi/{{ id }}/maxresdefault.jpg" data-alt-src="https://i.ytimg.com/vi/{{ id }}/hqdefault.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button><b>{{ v.data.title }}</b><span>{{ v.data.izvajalec }}</span></div>{% endfor %}
+    </div>
+  </section>
+
+  <section class="band wrap flush" id="pleme">
+    <span class="tag">Izvajalci in ekipa</span>
+    <h2 class="h h2 under">Pleme</h2>
+    <div class="posters">{% for a in collections.izvajalci %}{% if a.data.na_prvi_strani !== false %}
+      <a class="artist box" href="{{ a.url }}"><div class="duo"><img src="{{ a.data.fotografija }}" alt="{{ a.data.title }}" style="object-position:{{ a.data.fokus or '50% 50%' }}" loading="lazy"></div><div class="who"><h3 class="h">{{ a.data.title }}</h3>{% if a.data.za_odre %}<p>{{ a.data.za_odre }}</p>{% endif %}<span class="go">Spoznaj izvajalca →</span></div></a>{% endif %}{% endfor %}
+    </div>
+    <h3 class="h sub2" id="ekipa">Ekipa</h3>
+    <div class="posters">{% for m in site.ekipa %}
+      <div class="artist box member">{% if m.fotografija %}<div class="duo"><img src="{{ m.fotografija }}" alt="{{ m.ime }}" loading="lazy"></div>{% endif %}<div class="who"><span class="tag">{{ m.vloga }}</span><h4 class="h">{{ m.ime }}</h4><a href="mailto:{{ m.email }}">{{ m.email }}</a>{% if m.telefon %}<a href="tel:{{ m.telefon | tel }}">{{ m.telefon }}</a>{% endif %}</div></div>{% endfor %}
+    </div>
+  </section>
+
+  {%- set izbrani = [] -%}{%- for x in collections.izdelki %}{% if x.data.na_prvi_strani %}{% set izbrani = (izbrani.push(x), izbrani) %}{% endif %}{% endfor -%}
+  {%- if not izbrani.length %}{% set izbrani = collections.izdelki %}{% endif %}
+  <section class="band wrap flush" id="trgovina">
+    <div class="head"><h2 class="h h2">Merch</h2><a class="btn o" href="{{ trgovina }}" target="_blank" rel="noopener">Celotna trgovina →</a></div>
+    <div class="shop">{% for p in izbrani | head(8) %}
+      <div class="box">{% if p.data.slika %}<img src="{{ p.data.slika }}" alt="{{ p.data.title }}" loading="lazy">{% endif %}<b>{{ p.data.title }}</b><span>{{ p.data.format }}</span><div class="row"><span class="price">{{ p.data.cena }}</span><a href="{{ p.data.sumup }}" target="_blank" rel="noopener" aria-label="Kupi {{ p.data.title }}, {{ p.data.format }}">Kupi</a></div></div>{% endfor %}
+    </div>
+  </section>
+</main>
+
+<footer class="band dark" id="kontakt">
+  <div class="wrap">
+    <p class="h">SonicTribe<span class="red">.</span></p>
+    <div class="foot">
+      <div><a href="mailto:{{ site.kontakt.email }}">{{ site.kontakt.email }}</a>{% if u.telefon %}<a href="tel:{{ u.telefon | tel }}">{{ u.telefon }}</a>{% endif %}</div>
+      <div>{{ site.kontakt.podjetje }}{% for l in site.kontakt.vrstice %}<br>{{ l }}{% endfor %}</div>
+      <div><a href="{{ so.instagram }}" target="_blank" rel="noopener">Instagram</a><a href="{{ so.facebook }}" target="_blank" rel="noopener">Facebook</a><a href="{{ so.youtube }}" target="_blank" rel="noopener">YouTube</a><a href="{{ trgovina }}/page/terms-and-conditions" target="_blank" rel="noopener">Splošni pogoji trgovine</a></div>
     </div>
   </div>
-  <a href="#kajdelamo" class="st-hx-down" aria-label="Naprej"><span></span></a>
-</section><div class="st-mq" aria-hidden="true"><div class="st-mq-track">{% set sv = ["Koncerti","Booking","Management","PR","Merch","Kampanje","Radio"] %}{% set ar = [] %}{% for x in collections.izvajalci %}{% if x.data.na_prvi_strani !== false %}{% set ar = (ar.push(x), ar) %}{% endif %}{% endfor %}{% for w in sv %}<span class="st-mq-item">{{ w }}</span>{% if ar[loop.index0 % ar.length] %}<span class="st-mq-item st-mq-out">{{ ar[loop.index0 % ar.length].data.title }}</span>{% endif %}{% endfor %}</div></div>
-<section class="st-sx" id="kajdelamo">
-  <div class="st-sx-label"><span>Kaj delamo</span></div>
-  {% for v in site.storitve %}
-  <article class="st-sx-card" id="storitev-{{ loop.index }}">
-    <div class="st-sx-inner">
-      <div class="st-sx-img" style="background-image:url('{{ v.slika }}');background-position:{{ v.fokus or '50% 50%' }}"></div>
-      <div class="st-sx-shade"></div>
-      <div class="st-wrap st-sx-content">
-        <h2 class="st-sx-t">{{ v.naslov }}</h2>
-        <p class="st-sx-p">{{ v.opis }}</p>
-        <div class="st-sx-btns">
-          <a href="/storitve/{{ v.slug }}/" class="st-btn st-btn-light">Več o storitvi →</a>
-          <a href="mailto:{{ v.email }}?subject={{ v.zadeva | urlencode }}" class="st-sx-mail">{{ v.gumb }}</a>
-        </div>
-      </div>
-    </div>
-  </article>
-  {% endfor %}
-  <div class="st-sx-end" aria-hidden="true"></div>
-</section>
-<section class="st-hero" id="smo"><div class="st-wrap st-hero-wrap"><p class="st-kicker">Glasbena agencija 360°</p><h1 class="st-hero-h">Smo vaš <span class="st-rot"><span class="st-rot-in"><span class="st-rot-w">management</span><span class="st-rot-w">booking</span><span class="st-rot-w">PR</span><span class="st-rot-w">merch</span><span class="st-rot-w">management</span></span></span></h1><p class="st-hero-p">SonicTribe ni založba. Smo kreativni in strateški partner, ki umetnikom pomaga razviti njihov potencial in ustvariti trajno, uspešno kariero.</p><div class="st-art-grid st-art-big" id="izvajalci">{% for a in collections.izvajalci %}{% if a.data.na_prvi_strani !== false %}<a href="{{ a.url }}" class="st-art-card"><div class="st-art-photo" style="background-image:url('{{ a.data.fotografija }}');background-position:{{ a.data.fokus or '50% 40%' }}"></div><span class="st-art-name">{{ a.data.title }}</span><span class="st-art-more">Spoznaj izvajalca →</span></a>{% endif %}{% endfor %}</div></div></section><section class="st-vx" id="videospoti">
-  <div class="st-vx-in">
-    <div class="st-wrap st-vx-head"><h2 class="st-vx-h">Videospoti</h2></div>
-    <div class="st-vx-track">{% for v in collections.videospoti | head(6) %}{% set id = v.data.youtube | ytid %}
-      <div class="st-vx-slide">
-        <div class="st-yt st-vx-yt" data-yt="{{ id }}"><img src="https://i.ytimg.com/vi/{{ id }}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/{{ id }}/hqdefault.jpg'" alt="{{ v.data.izvajalec }} – {{ v.data.title }}" loading="lazy"><button type="button" class="st-yt-play" aria-label="Predvajaj videospot {{ v.data.title }}">▶</button></div>
-        <div class="st-vx-cap"><span class="st-vx-t">{{ v.data.title }}</span><span class="st-vx-a">{{ v.data.izvajalec }}</span></div>
-      </div>{% endfor %}
-    </div>
-  </div>
-</section><section class="st-shop-sec" id="trgovina"><div class="st-wrap st-shop-wrap"><div class="st-dos-head"><h2 class="st-h-mid">Trgovina</h2><a href="https://sonictribe-shop.sumupstore.com" class="st-kicker st-link-more">Celotna trgovina →</a></div><div>
-<div class="w-dyn-list"><div role="list" class="st-shop-list w-dyn-items">{%- set izbrani = [] -%}{%- for x in collections.izdelki %}{% if x.data.na_prvi_strani %}{% set izbrani = (izbrani.push(x), izbrani) %}{% endif %}{% endfor -%}
-{%- if not izbrani.length %}{% set izbrani = collections.izdelki %}{% endif -%}
-{% for p in izbrani | head(8) %}<div role="listitem" class="w-dyn-item"><div class="st-shop-item">{% if p.data.slika %}<img src="{{ p.data.slika }}" alt="{{ p.data.title }}" loading="lazy" class="st-shop-img">{% endif %}<div class="st-shop-format">{{ p.data.format }}</div><div class="st-shop-name">{{ p.data.title }}</div><div class="st-shop-row"><div class="st-shop-price">{{ p.data.cena }}</div><a href="{{ p.data.sumup }}" target="_blank" rel="noopener" class="st-buy">Kupi</a></div></div></div>{% endfor %}</div></div>
-</div><p class="st-lead">Plačilo poteka varno prek SumUp.</p></div></section><section class="st-bp-sec"><div class="st-wrap st-bp-wrap"><div class="st-bp-col st-mg-col" id="management"><h2 class="st-h-small st-red">{{ site.kontakt.naslov }}</h2><div class="st-bp-name">{{ site.kontakt.podjetje }}</div><div class="st-mg-data">{% for l in site.kontakt.vrstice %}<div{% if loop.index == 3 %} class="st-mg-gap"{% endif %}>{{ l }}</div>{% endfor %}</div><a href="mailto:{{ site.kontakt.email }}" class="st-mg-mail-1">{{ site.kontakt.email }}</a></div><div class="st-bp-col st-tm-col" id="booking"><h2 class="st-h-small st-red">Ekipa</h2>{% for m in site.ekipa %}<div class="st-tm-row"><div class="st-tm-role">{{ m.vloga }}</div><div class="st-tm-name">{{ m.ime }}</div><a href="mailto:{{ m.email }}" class="st-tm-mail">{{ m.email }}</a>{% if m.telefon %}<a href="tel:{{ m.telefon | replace(' ','') }}" class="st-tm-tel">{{ m.telefon }}</a>{% endif %}</div>{% endfor %}</div></div></section><div class="st-ptx" id="sodelovali"><div class="st-wrap st-ptx-in"><span class="st-ptx-k">Sodelovali smo z</span><ul class="st-ptx-list">{% for n in site.partnerji %}<li>{{ n }}</li>{% endfor %}</ul></div></div>
-<footer class="st-footer" id="kontakt"><div class="st-wrap st-footer-wrap"><img src="/img/brand/sonictribe-logo-white.png" alt="SonicTribe" class="st-footer-logo"><a href="mailto:st@sonictribe.net" class="st-footer-mail">st@sonictribe.net</a><nav class="st-footer-nav"><a href="{{ site.socialna_omrezja.facebook }}" target="_blank" rel="noopener" class="st-footer-link">Facebook</a><a href="{{ site.socialna_omrezja.instagram }}" target="_blank" rel="noopener" class="st-footer-link">Instagram</a><a href="{{ site.socialna_omrezja.youtube }}" target="_blank" rel="noopener" class="st-footer-link">YouTube</a><a href="https://sonictribe-shop.sumupstore.com/page/terms-and-conditions" target="_blank" rel="noopener" class="st-footer-link">Splošni pogoji</a></nav><span class="st-footer-small">sonictribe.net</span></div></footer><a href="#management" class="st-fab" aria-label="Pišite nam"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="st-fab-c" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs><text><textPath href="#st-fab-c">PIŠITE NAM · PIŠITE NAM · PIŠITE NAM · </textPath></text></svg><span class="st-fab-i">✉</span></a>
-<div class="st-menu" aria-hidden="true"><div class="st-menu-in"><div class="st-menu-top"><img src="/img/brand/sonictribe-logo-white.png" alt="SonicTribe" class="st-menu-logo"><a href="#" class="st-menu-close" aria-label="Zapri meni">✕</a></div><nav class="st-menu-nav"><a href="#360" class="st-menu-link">Domov</a><a href="#kajdelamo" class="st-menu-link">Kaj delamo</a><a href="#izvajalci" class="st-menu-link">Izvajalci</a><a href="#videospoti" class="st-menu-link">Videospoti</a><a href="#trgovina" class="st-menu-link">Trgovina</a><a href="#booking" class="st-menu-link">Booking</a><a href="#kontakt" class="st-menu-link">Kontakt</a></nav><div class="st-menu-foot"><a href="mailto:st@sonictribe.net" class="st-menu-small">st@sonictribe.net</a><a href="{{ site.socialna_omrezja.facebook }}" target="_blank" rel="noopener" class="st-menu-small">Facebook</a><a href="{{ site.socialna_omrezja.instagram }}" target="_blank" rel="noopener" class="st-menu-small">Instagram</a><a href="{{ site.socialna_omrezja.youtube }}" target="_blank" rel="noopener" class="st-menu-small">YouTube</a></div></div></div>
+</footer>

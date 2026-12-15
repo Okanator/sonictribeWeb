@@ -48,6 +48,21 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("ymd", ymd);
 
+  // Število različnih (glavnih) izvajalcev v katalogu: »A & B« šteje kot A
+  eleventyConfig.addFilter("stevilo_izvajalcev", (izidi) =>
+    new Set((izidi || []).map((p) => String(p.data.izvajalec || "").split(" & ")[0].trim()).filter(Boolean)).size
+  );
+  // Slovenska množina: 1 izid, 2 izida, 3–4 izidi, 5+ izidov
+  eleventyConfig.addFilter("mnozina", (n, ena, dva, tri, pet) => {
+    const m = n % 100;
+    return m === 1 ? ena : m === 2 ? dva : m === 3 || m === 4 ? tri : pet;
+  });
+  // 040 417 918 → +38640417918
+  eleventyConfig.addFilter("tel", (t) => {
+    const s = String(t || "").replace(/[^\d+]/g, "");
+    return s.startsWith("0") ? "+386" + s.slice(1) : s;
+  });
+
   // Filters
   eleventyConfig.addFilter("md", (s) => (s ? md.render(String(s)) : ""));
   eleventyConfig.addFilter("head", (arr, n) => (Array.isArray(arr) ? arr.slice(0, n) : arr));

@@ -6,10 +6,15 @@
   "trditev": "Agencija za glasbo.",
   "opis": "Booking izvajalcev za koncerte in dogodke. Glasba in izvajalci za oglase in kampanje.",
   "uvod": {
-    "naslov": "Glasba za odre in znamke.",
+    "naslov": "Glasba za odre",
+    "naslov_rdece": "in znamke.",
+    "podnaslov": "Booking · kampanje · management · izidi",
+    "besedilo": "Pripeljemo izvajalce na vaš oder in glasbo v vašo kampanjo. Za organizatorje, ki hočejo poln parket, in znamke, ki nočejo še enega pozabljivega jingla.",
+    "zig": "Izidi od 2017",
     "gumb_dogodek": "Organizirate dogodek?",
     "gumb_kampanja": "Iščete glasbo za kampanjo?",
-    "slika": "/img/dosezki/batista-cadillac-krizanke-2026-web.jpg"
+    "slika": "/img/dosezki/batista-cadillac-krizanke-2026-web.jpg",
+    "telefon": "040 417 918"
   },
   "storitve": [
     {
@@ -120,19 +125,22 @@
       "vloga": "Direktorica",
       "ime": "Chantal van Mourik",
       "email": "chantal@sonictribe.net",
-      "telefon": ""
+      "telefon": "",
+      "fotografija": ""
     },
     {
       "vloga": "Booking",
       "ime": "Janez Debeljak Johnny",
       "email": "booking@sonictribe.net",
-      "telefon": "040 417 918"
+      "telefon": "040 417 918",
+      "fotografija": ""
     },
     {
       "vloga": "Tehnika & merch",
       "ime": "Oskar Cafnik",
       "email": "mngmt@sonictribe.net",
-      "telefon": ""
+      "telefon": "",
+      "fotografija": ""
     }
   ],
   "socialna_omrezja": {
@@ -145,5 +153,15 @@
     "Martin Martian",
     "Thomas March Collective",
     "Domen Don Holc"
-  ]
+  ],
+  "manifest": {
+    "naslov": "SonicTribe ni založba.",
+    "naslov_rdece": "Smo ekipa.",
+    "levo": "Smo kreativni in strateški partner, ki umetnikom pomaga razviti njihov potencial in ustvariti trajno, uspešno kariero.\n\nNe zahtevamo lastništva nad tvojimi posnetki, videi ali katerim koli materialom. Vse, kar ustvariš, ostaja izključno tvoje.",
+    "desno": "Naša naloga je, da to, kar je tvoje, dobi pravo obliko, pravo občinstvo in pravo vrednost. Sodelovanje s SonicTribe ne pomeni, da postaneš »naš« izvajalec. Pomeni, da si svoj – in da imaš ob sebi ekipo, ki zna tvoj glas ponesti dlje.",
+    "zakljucek": "Ti ostaneš lastnik.",
+    "zakljucek_rdece": "Mi poskrbimo, da se sliši."
+  },
+  "storitve_naslov": "Od prvega singla do polne dvorane.",
+  "partnerji_dodatek": "In z Laškim ob 200 letih."
 }

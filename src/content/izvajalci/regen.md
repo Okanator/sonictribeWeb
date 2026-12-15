@@ -1,6 +1,7 @@
 ---
 title: "Regen"
 podnaslov: "Alterpop iz Ljubljane"
+za_odre: "Za festivale, klube in poletne odre."
 fotografija: "/img/izvajalci/regen.jpg"
 na_prvi_strani: true
 vrstni_red: 3

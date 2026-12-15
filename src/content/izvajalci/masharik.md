@@ -1,6 +1,7 @@
 ---
 title: "Masharik"
 podnaslov: "Zlata piščal – novinec leta"
+za_odre: "Za koncerte, festivale in klubske odre."
 fotografija: "/img/izvajalci/masharik.jpg"
 na_prvi_strani: true
 vrstni_red: 2

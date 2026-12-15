@@ -1,0 +1,150 @@
+/* Prva stran SonicTribe – plakatni slog. Podstrani uporabljajo webflow.css + site.css. */
+:root{color-scheme:light;--bg:#fff;--ink:#231F20;--red:#EC1C24;--mute:#5E595A;--pad:max(5vw,16px,env(safe-area-inset-left,0px));--padr:max(5vw,16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Open Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+img{max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--pad);padding-right:var(--padr)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.band.flush{padding-top:0}
+.dark{background:var(--ink);color:#fff}
+.h{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.88;letter-spacing:.005em;margin:0;text-transform:uppercase;overflow-wrap:break-word}
+.h2{font-size:clamp(46px,8vw,112px)}
+.under{margin-top:16px;max-width:10.5em;text-wrap:balance}
+.center{text-align:center}
+.red{color:var(--red)}
+.tag{display:inline-block;background:var(--red);color:#fff;font:700 12px/1 Antonio,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 10px}
+.box{border:3px solid var(--ink);background:#fff;box-shadow:8px 8px 0 var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;font:700 15px/1.1 Antonio,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:3px solid var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ink)}
+.btn.k{background:var(--ink);color:#fff}
+.btn.k:hover{box-shadow:5px 5px 0 var(--red)}
+.btn.r{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.o{background:#fff;color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* glava */
+.topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:3px solid var(--ink)}
+.nav{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo-img img{display:block;height:34px;width:auto}
+.menu{display:flex;gap:22px;margin-left:auto;font:600 15px/1 Antonio,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.menu a{text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+.menu a:hover{border-color:var(--red)}
+.nav .btn{min-height:42px;padding:8px 16px}
+.burger{display:none;min-height:42px;padding:8px 14px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:700 15px/1.1 Antonio,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+/* uvod */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"hl disc" "rest disc";column-gap:40px;align-items:center;padding-block:clamp(40px,6vw,80px) clamp(48px,6vw,88px)}
+.hl{grid-area:hl;align-self:end;font-size:clamp(64px,12vw,184px)}
+.rest{grid-area:rest;align-self:start}
+.sub{font:700 clamp(22px,2.6vw,34px)/1.1 Antonio,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:22px 0 14px}
+.rest p{max-width:640px;margin:0 0 26px;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.rest .reach{margin:22px 0 0;font-size:15px}
+.reach a{font-weight:700;text-decoration:none;border-bottom:3px solid var(--red);white-space:nowrap}
+.disc{grid-area:disc;position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.ring{position:absolute;inset:6%;border-radius:50%;background:var(--red);overflow:hidden;isolation:isolate}
+.ring img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:grayscale(1) contrast(1.35) brightness(1.08);mix-blend-mode:multiply}
+.ring::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(35,31,32,.55) 28%,transparent 30%) 0 0/6px 6px;mix-blend-mode:multiply;opacity:.35}
+.logo-w{position:absolute;left:50%;top:50%;width:46%;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 18px rgba(0,0,0,.5))}
+.stamp{position:absolute;right:-2%;bottom:12%;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:10px 16px;transform:rotate(-6deg);font:400 32px/1 "Bebas Neue",sans-serif;text-transform:uppercase}
+/* tekoči trak */
+.mq{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap}
+.mq div{display:inline-flex;animation:mq 76s linear infinite;padding-block:14px}
+.mq span{font:400 clamp(26px,3.4vw,40px)/1 "Bebas Neue",sans-serif;padding-inline:.4em;letter-spacing:.03em}
+.mq span:nth-child(even){color:var(--red)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq+.dark{border-top:3px solid #fff}
+/* manifest */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;border-top:3px solid #fff;margin-top:40px;padding-top:34px}
+.cols p{margin:0 0 16px;color:#E9E7E7}
+.bar{border-left:4px solid var(--red);padding-left:28px}
+.closing{font-size:clamp(34px,4.6vw,64px);margin-top:46px}
+/* storitve */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:40px}
+.svc .box{padding:26px 22px 24px;display:flex;flex-direction:column;gap:12px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.svc .box:hover,a.artist:hover,.rel a:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 var(--ink)}
+.svc .box:first-child{background:var(--red);color:#fff}
+.svc h3{font:400 clamp(30px,2.6vw,40px)/.92 "Bebas Neue",sans-serif;margin:0;text-transform:uppercase}
+.svc p{margin:0;font-size:15px;flex-grow:1}
+.svc .go{font:700 14px/1 Antonio,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.svc .go::after{content:" →";color:var(--red)}
+.svc .box:first-child .go::after{color:#fff}
+/* številke */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:3px solid var(--ink);margin-top:34px}
+.stats div{padding:24px 22px;border-right:3px solid var(--ink)}
+.stats div:last-child{border-right:0}
+.stats div:first-child{background:var(--red);color:#fff}
+.stats b{display:block;font:400 clamp(64px,9vw,128px)/.9 "Bebas Neue",sans-serif}
+.stats span{font-weight:600;font-size:16px}
+/* partnerji */
+.big{font-size:clamp(40px,5.6vw,80px);line-height:.95;max-width:1100px;border-top:4px solid var(--ink);padding-top:30px;margin-top:30px}
+/* izidi */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.rel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:40px}
+.rel a{text-decoration:none;display:block;padding:12px 12px 16px;transition:transform .2s,box-shadow .2s}
+.rel img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border:3px solid var(--ink)}
+.rel b,.vid b{display:block;font:400 28px/1 "Bebas Neue",sans-serif;margin-top:12px}
+.rel span,.vid>span,.shop .box>span{font-size:14px;color:var(--mute)}
+.rel em{display:block;font:700 12px/1 Antonio,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-top:8px}
+/* videospoti */
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 26px;margin-top:40px}
+.vid{padding:12px 12px 16px}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:3px solid var(--ink);border-radius:0;background:var(--ink);cursor:pointer;overflow:hidden}
+.yt img{display:block;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;width:64px;height:48px;margin:-24px 0 0 -32px;background:var(--red);border:3px solid #fff;transition:background .15s}
+.play::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-40%,-50%);border-style:solid;border-width:9px 0 9px 15px;border-color:transparent transparent transparent #fff}
+.yt:hover .play{background:var(--ink)}
+/* pleme */
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:44px}
+.artist{display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.duo{position:relative;isolation:isolate;background:var(--red);aspect-ratio:4/5;overflow:hidden;border-bottom:3px solid var(--ink)}
+.duo img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.4) brightness(1.1);mix-blend-mode:multiply;transition:transform .6s}
+a.artist:hover .duo img{transform:scale(1.05)}
+.duo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(35,31,32,.6) 28%,transparent 30%) 0 0/5px 5px;mix-blend-mode:multiply;opacity:.3}
+.who{padding:20px 22px 22px}
+.who .h{font-size:clamp(40px,3.6vw,52px);margin:0 0 8px}
+.who p{margin:0 0 14px;font-size:15px}
+.who .go{font:700 14px/1 Antonio,sans-serif;letter-spacing:.1em;text-transform:uppercase;border-bottom:3px solid var(--red);padding-bottom:3px}
+.sub2{font-size:clamp(40px,5vw,72px);margin:72px 0 0}
+.sub2+.posters{margin-top:30px}
+.member .h{margin-top:14px}
+.member .who a{display:block;font-weight:600;font-size:15px;text-decoration:none;border-bottom:2px solid var(--red);width:max-content;max-width:100%;overflow-wrap:anywhere;margin-top:6px}
+/* merch */
+.shop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:40px}
+.shop .box{padding:14px;display:flex;flex-direction:column;gap:6px}
+.shop img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.shop b{font:400 26px/1 "Bebas Neue",sans-serif;margin-top:6px}
+.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.price{font:700 18px/1 Antonio,sans-serif;white-space:nowrap}
+.row a{font:700 13px/1 Antonio,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--red);color:#fff;padding:11px 14px;text-decoration:none}
+.row a:hover{background:var(--ink)}
+/* noga */
+footer .h{font-size:clamp(64px,13vw,200px);line-height:.85}
+.foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;border-top:3px solid #fff;margin-top:36px;padding-top:28px;font-size:15px;color:#E9E7E7}
+.foot a{display:block;width:max-content;max-width:100%;text-decoration:none;margin-bottom:6px}
+.foot a:hover{color:var(--red)}
+@media(max-width:980px){
+.svc,.rel,.shop,.vids{grid-template-columns:repeat(2,minmax(0,1fr))}
+.burger{display:block}
+.nav .btn{margin-left:auto}
+.menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;margin:0;background:#fff;border-block:3px solid var(--ink);padding:8px var(--pad) 16px;max-height:calc(100dvh - 67px);overflow:auto}
+.open .menu{display:flex}
+.menu a{font:400 40px/1 "Bebas Neue",sans-serif;padding:12px 0;border-bottom:2px solid var(--ink)}
+.menu a:last-child{border-bottom:0}
+}
+@media(max-width:760px){
+.hero{grid-template-columns:1fr;grid-template-areas:"hl" "disc" "rest";gap:24px}
+.hl{font-size:clamp(56px,19vw,130px)}
+.disc{max-width:380px}
+.cols,.posters,.foot{grid-template-columns:1fr}
+.cols{gap:20px}
+.posters{max-width:420px;margin-inline:auto}
+}
+@media(max-width:520px){
+.svc,.rel,.vids{grid-template-columns:1fr}
+.shop{gap:16px}
+.shop .box{padding:10px;box-shadow:5px 5px 0 var(--ink)}
+.stamp{font-size:24px}
+.nav{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mq div{animation:none}.btn,.box,.duo img{transition:none}}

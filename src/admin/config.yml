@@ -88,9 +88,10 @@ collections:
     fields:
       - { name: title, label: Ime, widget: string }
       - { name: podnaslov, label: Podnaslov, widget: string, required: false }
+      - { name: za_odre, label: 'Kratek opis na prvi strani', widget: string, required: false, hint: 'npr. »Za koncerte, festivale in klubske odre.«' }
       - { name: fotografija, label: Fotografija, widget: image }
       - { name: fokus, label: Izrez fotografije, widget: string, required: false, hint: 'kateri del fotografije ostane viden, npr. »50% 40%« (vodoravno, navpično)' }
-      - { name: na_prvi_strani, label: 'Prikaži na prvi strani (»Smo vaš …«)', widget: boolean, required: false, default: true }
+      - { name: na_prvi_strani, label: 'Prikaži na prvi strani (»Pleme«)', widget: boolean, required: false, default: true }
       - { name: vrstni_red, label: Vrstni red, widget: number, value_type: int, default: 99 }
       - { name: body, label: O izvajalcu, widget: markdown, buttons: ['bold', 'italic', 'link'] }
       - { name: spotify, label: Spotify, widget: string, required: false }
@@ -168,15 +169,31 @@ collections:
           - { name: seo_naslov, label: Naslov strani (Google), widget: string }
           - { name: seo_opis, label: Opis strani (Google), widget: text }
           - { name: trditev, label: 'Kratka trditev (trenutno ni prikazana)', widget: string, required: false }
-          - { name: opis, label: 'Prvi razdelek – besedilo pod velikim napisom', widget: text }
+          - { name: opis, label: 'Kratek opis (trenutno ni prikazan)', widget: text, required: false }
           - label: 'Prvi razdelek'
             name: uvod
             widget: object
             fields:
-              - { name: naslov, label: Velik napis, widget: string }
-              - { name: slika, label: Fotografija v ozadju, widget: image }
+              - { name: naslov, label: 'Velik napis – črna vrstica', widget: string }
+              - { name: naslov_rdece, label: 'Velik napis – rdeča vrstica', widget: string, required: false }
+              - { name: podnaslov, label: Podnaslov, widget: string, required: false }
+              - { name: besedilo, label: Besedilo, widget: text }
+              - { name: zig, label: 'Žig na krogu', widget: string, required: false }
+              - { name: telefon, label: 'Telefon pod gumboma', widget: string, required: false }
+              - { name: slika, label: Fotografija v krogu, widget: image }
               - { name: gumb_dogodek, label: 'Gumb 1 (vodi na 1. storitev)', widget: string }
-              - { name: gumb_kampanja, label: 'Gumb 2 (vodi na 2. storitev)', widget: string }
+              - { name: gumb_kampanja, label: 'Gumb 2 (vodi na storitve)', widget: string }
+          - label: 'Črni razdelek (manifest)'
+            name: manifest
+            widget: object
+            fields:
+              - { name: naslov, label: 'Naslov – bela vrstica', widget: string }
+              - { name: naslov_rdece, label: 'Naslov – rdeča vrstica', widget: string, required: false }
+              - { name: levo, label: 'Besedilo levo', widget: text }
+              - { name: desno, label: 'Besedilo desno', widget: text }
+              - { name: zakljucek, label: 'Zaključek – bel', widget: string, required: false }
+              - { name: zakljucek_rdece, label: 'Zaključek – rdeč', widget: string, required: false }
+          - { name: storitve_naslov, label: 'Kaj delamo – naslov', widget: string }
           - label: 'Kaj delamo – storitve'
             name: storitve
             widget: list
@@ -194,7 +211,8 @@ collections:
               - { name: vkljucuje, label: 'Podstran – kaj vključuje (alineje)', widget: list, required: false, field: { name: alineja, label: Alineja, widget: string } }
               - { name: instagram, label: 'Podstran – izbrane objave (Instagram ali Facebook video)', widget: list, required: false, hint: 'povezava na Instagram objavo/reel ali Facebook video/reel – tudi z drugih profilov', field: { name: url, label: Povezava, widget: string } }
           - { name: katalog_izvajalci, label: 'Katalog izidov – dodatni izvajalci (poleg tistih iz Izvajalcev in Radia)', widget: list, required: false, field: { name: ime, label: Ime, widget: string } }
-          - { name: partnerji, label: 'Sodelovali smo z (diskretna vrstica na dnu)', widget: list, field: { name: ime, label: Ime, widget: string } }
+          - { name: partnerji, label: 'Sodelovali smo z', widget: list, field: { name: ime, label: Ime, widget: string } }
+          - { name: partnerji_dodatek, label: 'Sodelovali smo z – rdeč dodatek', widget: string, required: false }
           - { name: radio_nowplaying_url, label: 'Radio – AzuraCast »now playing« API', widget: string, required: false, hint: 'npr. https://radio.sonictribe.net/api/nowplaying/sonictribe' }
           - { name: radio_stream_url, label: 'Radio – naslov pretoka (stream)', widget: string, required: false }
           - label: Kontakt
@@ -214,6 +232,7 @@ collections:
               - { name: ime, label: Ime, widget: string }
               - { name: email, label: E-naslov, widget: string }
               - { name: telefon, label: Telefon, widget: string, required: false }
+              - { name: fotografija, label: Fotografija, widget: image, required: false, hint: 'ko je dodana, se prikaže na kartici v razdelku Ekipa' }
           - label: Socialna omrežja
             name: socialna_omrezja
             widget: object

@@ -1,6 +1,7 @@
 ---
 title: "Gušti"
 podnaslov: "Original – od nekdaj"
+za_odre: "Za dvorane, festivale in akustične večere."
 fotografija: "/img/izvajalci/gusti.jpg"
 na_prvi_strani: true
 vrstni_red: 4
