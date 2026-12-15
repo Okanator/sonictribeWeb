@@ -16,8 +16,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
 
   // Collections (content edited in /admin)
-  const sortBy = (key, dir = 1) => (a, b) =>
-    (a.data[key] > b.data[key] ? 1 : a.data[key] < b.data[key] ? -1 : 0) * dir;
+  // Datumi so lahko zapisani kot "2026-11-20" (besedilo) ali 2026-11-20 (Date, iz urejevalnika) – poenotimo jih
+  const val = (v) => (v instanceof Date ? ymd(v) : v);
+  const sortBy = (key, dir = 1) => (a, b) => {
+    const x = val(a.data[key]), y = val(b.data[key]);
+    return (x > y ? 1 : x < y ? -1 : 0) * dir;
+  };
 
   eleventyConfig.addCollection("dosezki", (api) =>
     api.getFilteredByGlob("src/content/dosezki/*.md").sort(sortBy("razvrscanje", -1))
