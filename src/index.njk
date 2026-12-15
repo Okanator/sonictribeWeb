@@ -46,14 +46,13 @@ layout: home.njk
     </div>
   </section>
 
-  {% set n = collections.izidi.length %}{% set ni = collections.izidi | stevilo_izvajalcev %}
-  <section class="band wrap flush">
-    <span class="tag">V številkah</span>
-    <h2 class="h h2 under">Katalog SonicTribe</h2>
+  <section class="band wrap flush" id="stevilke">
+    <span class="tag">Kaj smo naredili</span>
+    <h2 class="h h2 under">Številke govorijo zase.</h2>
     <div class="stats">
-      <div><b>{{ n }}</b><span>{{ n | mnozina("izid","izida","izidi","izidov") }} v katalogu</span></div>
-      <div><b>{{ ni }}</b><span>{{ ni | mnozina("izvajalec ali zasedba","izvajalca in zasedbi","izvajalci in zasedbe","izvajalcev in zasedb") }}</span></div>
-      {% if site.stevilo_koncertov %}<div><b>{{ site.stevilo_koncertov }}</b><span>koncertov</span></div>{% endif %}
+      <div><b>{{ collections.izidi | stevilo_izvajalcev }}</b><span>izvajalcev, s katerimi smo sodelovali</span></div>
+      {% if site.stevilo_kampanj %}<div><b>{{ site.stevilo_kampanj }}</b><span>{{ site.stevilo_kampanj | int | mnozina("izvedena kampanja","izvedeni kampanji","izvedene kampanje","izvedenih kampanj") }}</span></div>{% endif %}
+      {% if site.stevilo_koncertov %}<div><b>{{ site.stevilo_koncertov }}</b><span>bookiranih koncertov do zdaj</span></div>{% endif %}
       {% if site.stevilo_predvajanj %}<div><b>{{ site.stevilo_predvajanj }}</b><span>{{ site.opis_predvajanj or "predvajanj" }}</span></div>{% endif %}
     </div>
   </section>
@@ -64,7 +63,7 @@ layout: home.njk
   </section>
 
   <section class="band wrap flush" id="izidi">
-    <div class="head"><h2 class="h h2">Najnovejši izidi</h2><a class="btn o" href="/storitve/izidi/">Ves katalog →</a></div>
+    <div class="head"><h2 class="h h2">Najnovejši izidi</h2><a class="btn o" href="/storitve/izidi/">Vsi izidi →</a></div>
     <div class="rel">{% for r in collections.izidi | head(4) %}
       <a class="box" href="{{ r.data.povezava or r.data.apple_music or '/storitve/izidi/' }}"{% if r.data.povezava or r.data.apple_music %} target="_blank" rel="noopener"{% endif %}>{% if r.data.naslovnica %}<img src="{{ r.data.naslovnica }}" alt="{{ r.data.izvajalec }} – {{ r.data.title }}" loading="lazy">{% endif %}<b>{{ r.data.title }}</b><span>{{ r.data.izvajalec }}</span><em>{{ r.data.tip }} · {{ (r.data.datum | ymd).slice(0, 4) }}</em></a>{% endfor %}
     </div>

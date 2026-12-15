@@ -212,8 +212,9 @@ collections:
               - { name: instagram, label: 'Podstran – izbrane objave (Instagram ali Facebook video)', widget: list, required: false, hint: 'povezava na Instagram objavo/reel ali Facebook video/reel – tudi z drugih profilov', field: { name: url, label: Povezava, widget: string } }
           - { name: katalog_izvajalci, label: 'Katalog izidov – dodatni izvajalci (poleg tistih iz Izvajalcev in Radia)', widget: list, required: false, field: { name: ime, label: Ime, widget: string } }
           - { name: partnerji, label: 'Sodelovali smo z', widget: list, field: { name: ime, label: Ime, widget: string } }
+          - { name: stevilo_kampanj, label: 'V številkah – število kampanj', widget: string, required: false, hint: 'npr. »10+«; če je prazno, se ne prikaže' }
           - { name: stevilo_koncertov, label: 'V številkah – število koncertov', widget: string, required: false, hint: 'npr. »300+«; če je prazno, se ne prikaže' }
-          - { name: stevilo_predvajanj, label: 'V številkah – število predvajanj', widget: string, required: false, hint: 'npr. »24+ mio«; če je prazno, se ne prikaže' }
+          - { name: stevilo_predvajanj, label: 'V številkah – število predvajanj', widget: string, required: false, hint: 'npr. »5,8 mio«; če je prazno, se ne prikaže' }
           - { name: opis_predvajanj, label: 'V številkah – opis predvajanj', widget: string, required: false }
           - { name: partnerji_dodatek, label: 'Sodelovali smo z – rdeč dodatek', widget: string, required: false }
           - { name: radio_nowplaying_url, label: 'Radio – AzuraCast »now playing« API', widget: string, required: false, hint: 'npr. https://radio.sonictribe.net/api/nowplaying/sonictribe' }
