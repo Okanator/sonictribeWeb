@@ -48,10 +48,6 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("ymd", ymd);
 
-  // Število različnih (glavnih) izvajalcev v katalogu: »A & B« šteje kot A
-  eleventyConfig.addFilter("stevilo_izvajalcev", (izidi) =>
-    new Set((izidi || []).map((p) => String(p.data.izvajalec || "").split(" & ")[0].trim()).filter(Boolean)).size
-  );
   // Slovenska množina: 1 izid, 2 izida, 3–4 izidi, 5+ izidov
   eleventyConfig.addFilter("mnozina", (n, ena, dva, tri, pet) => {
     const m = n % 100;
