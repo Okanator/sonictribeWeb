@@ -34,7 +34,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset
 .burger{display:none;min-height:42px;padding:8px 14px;border:3px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:700 15px/1.1 Antonio,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 /* uvod */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-areas:"hl disc" "rest disc";column-gap:40px;align-items:center;padding-block:clamp(40px,6vw,80px) clamp(48px,6vw,88px)}
-.hl{grid-area:hl;align-self:end;font-size:clamp(64px,12vw,184px)}
+.hl{grid-area:hl;align-self:end;font-size:clamp(64px,12vw,152px)}
 .rest{grid-area:rest;align-self:start}
 .sub{font:700 clamp(22px,2.6vw,34px)/1.1 Antonio,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:22px 0 14px}
 .rest p{max-width:640px;margin:0 0 26px;font-size:17px}
