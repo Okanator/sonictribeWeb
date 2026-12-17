@@ -39,8 +39,8 @@ layout: home.njk
   <section class="band wrap" id="storitve">
     <span class="tag">Kaj delamo</span>
     <h2 class="h h2 under">{{ site.storitve_naslov }}</h2>
-    <div class="svc">{% for s in site.storitve %}
-      <a class="box" href="/storitve/{{ s.slug }}/"><h3>{{ s.naslov }}</h3><p>{{ s.opis }}</p><span class="go">Več</span></a>{% endfor %}
+    <div class="track">{% for f in site.kaj_delamo %}
+      <div class="ph"><div class="arrow">{{ f.naslov }}</div><div class="st">{% for x in f.postavke %}<div class="box"><b>{{ x.naslov }}</b><span>{{ x.opis }}</span></div>{% endfor %}</div></div>{% endfor %}
     </div>
   </section>
 

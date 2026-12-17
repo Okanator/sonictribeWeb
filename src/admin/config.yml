@@ -194,7 +194,20 @@ collections:
               - { name: zakljucek, label: 'Zaključek – bel', widget: string, required: false }
               - { name: zakljucek_rdece, label: 'Zaključek – rdeč', widget: string, required: false }
           - { name: storitve_naslov, label: 'Kaj delamo – naslov', widget: string }
-          - label: 'Kaj delamo – storitve'
+          - label: 'Kaj delamo – faze (prva stran)'
+            name: kaj_delamo
+            widget: list
+            summary: '{{naslov}}'
+            fields:
+              - { name: naslov, label: 'Faza (npr. Partnerstvo)', widget: string }
+              - label: Postavke
+                name: postavke
+                widget: list
+                summary: '{{naslov}}'
+                fields:
+                  - { name: naslov, label: Naslov, widget: string }
+                  - { name: opis, label: Opis, widget: string }
+          - label: 'Storitve – podstrani'
             name: storitve
             widget: list
             summary: '{{naslov}}'

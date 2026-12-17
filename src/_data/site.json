@@ -163,6 +163,83 @@
     "zakljucek_rdece": "Mi poskrbimo, da se sliši."
   },
   "storitve_naslov": "Od prvega singla do polne dvorane.",
+  "kaj_delamo": [
+    {
+      "naslov": "Partnerstvo",
+      "postavke": [
+        {
+          "naslov": "Vložek in razvoj",
+          "opis": "Predplačila in sredstva za razvoj kariere."
+        },
+        {
+          "naslov": "Pravne in finančne storitve",
+          "opis": "Obračun avtorskih honorarjev, preglednost in razdelitev prihodkov."
+        },
+        {
+          "naslov": "Pogodbe in pravice",
+          "opis": "Pogajanja, licenciranje in upravljanje pravic."
+        },
+        {
+          "naslov": "Skrb za izvajalce",
+          "opis": "Podpora pri duševnem zdravju, dobrem počutju in skrbi zase."
+        },
+        {
+          "naslov": "Mreženje",
+          "opis": "Povezave v industriji, delavnice in avtorski tabori."
+        },
+        {
+          "naslov": "Zaščita vsebin",
+          "opis": "Preprečevanje uhajanja posnetkov, kraje in nedovoljene uporabe."
+        }
+      ]
+    },
+    {
+      "naslov": "Kreativni razvoj",
+      "postavke": [
+        {
+          "naslov": "A&R",
+          "opis": "Razvoj talenta, pisanje pesmi, izbor repertoarja."
+        },
+        {
+          "naslov": "Snemanje",
+          "opis": "Studio, produkcija, miks in mastering."
+        },
+        {
+          "naslov": "Vizualna podoba",
+          "opis": "Naslovnice, fotografija in videospoti."
+        }
+      ]
+    },
+    {
+      "naslov": "Komercialni uspeh",
+      "postavke": [
+        {
+          "naslov": "Distribucija",
+          "opis": "Digitalne platforme ter fizični izidi: vinil, CD, licenciranje."
+        },
+        {
+          "naslov": "Promocija in PR",
+          "opis": "Mediji, radio, splet in uvrščanje na sezname predvajanja."
+        },
+        {
+          "naslov": "Marketing in občinstvo",
+          "opis": "Kampanje, oglaševanje in razvoj skupnosti oboževalcev."
+        },
+        {
+          "naslov": "Merch",
+          "opis": "Oblikovanje, izdelava in prodaja."
+        },
+        {
+          "naslov": "Partnerstva z znamkami",
+          "opis": "Sponzorstva in sodelovanja z blagovnimi znamkami."
+        },
+        {
+          "naslov": "Sync",
+          "opis": "Glasba v oglasih, filmih, serijah in igrah."
+        }
+      ]
+    }
+  ],
   "sodelovali_izvajalci": [
     "Batista Cadillac",
     "Masharik",
