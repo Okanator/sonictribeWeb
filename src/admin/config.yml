@@ -96,8 +96,6 @@ collections:
       - { name: body, label: O izvajalcu, widget: markdown, buttons: ['bold', 'italic', 'link'] }
       - { name: spotify, label: Spotify, widget: string, required: false }
       - { name: apple_music, label: Apple Music, widget: string, required: false }
-      - { name: spotify, label: Spotify, widget: string, required: false, hint: 'če je prazno, gumb odpre iskanje na Spotifyju' }
-      - { name: youtube, label: YouTube, widget: string, required: false, hint: 'če je prazno, gumb odpre iskanje na YouTubu' }
       - { name: youtube, label: YouTube, widget: string, required: false }
       - { name: deezer, label: Deezer, widget: string, required: false }
       - { name: instagram, label: Instagram, widget: string, required: false }
@@ -154,6 +152,8 @@ collections:
       - { name: naslovnica, label: Naslovnica, widget: image, required: false }
       - { name: povezava, label: 'Povezava (npr. smartlink ali Spotify)', widget: string, required: false, hint: 'če je prazno, vodi na Apple Music' }
       - { name: apple_music, label: Apple Music, widget: string, required: false }
+      - { name: spotify, label: Spotify, widget: string, required: false, hint: 'če je prazno, gumb odpre iskanje na Spotifyju' }
+      - { name: youtube, label: YouTube, widget: string, required: false, hint: 'če je prazno, gumb odpre iskanje na YouTubu' }
       - { name: prikazano, label: Prikazano v katalogu, widget: boolean, default: true }
       - { name: apple_id, label: Apple ID, widget: hidden, required: false }
       - { name: skladb, label: Število skladb, widget: hidden, required: false }
