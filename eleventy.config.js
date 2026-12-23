@@ -14,6 +14,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/favicon.png": "favicon.png" });
   eleventyConfig.addPassthroughCopy({ "src/audio": "audio" });
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
+  eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
 
   // Collections (content edited in /admin)
   // Datumi so lahko zapisani kot "2026-11-20" (besedilo) ali 2026-11-20 (Date, iz urejevalnika) – poenotimo jih

@@ -2,7 +2,7 @@
 layout: home.njk
 ---
 {% set so = site.socialna_omrezja %}{% set u = site.uvod %}{% set mf = site.manifest %}{% set trgovina = "https://sonictribe-shop.sumupstore.com" %}
-{%- set meni = [["#storitve","Storitve"],["#izidi","Izdaje"],["#videospoti","Videospoti"],["#pleme","Pleme"],["#trgovina","Merch"],["#kontakt","Kontakt"]] -%}
+{%- set meni = [["#storitve","Storitve"],["#izdaje","Izdaje"],["#videospoti","Videospoti"],["#pleme","Pleme"],["#trgovina","Merch"],["#kontakt","Kontakt"]] -%}
 <header class="topbar">
   <div class="wrap nav">
     <a href="#top" class="logo-img" aria-label="SonicTribe – na vrh"><img src="/img/brand/sonictribe-logo-black.png" alt="SonicTribe"></a>
@@ -60,10 +60,10 @@ layout: home.njk
     <p class="h big">{{ site.partnerji | join(", ") }}. {% if site.partnerji_dodatek %}<span class="red">{{ site.partnerji_dodatek }}</span>{% endif %}</p>
   </section>
 
-  <section class="band wrap flush" id="izidi">
-    <div class="head"><h2 class="h h2">Najnovejše izdaje</h2><a class="btn o" href="/storitve/izidi/">Vse izdaje →</a></div>
+  <section class="band wrap flush" id="izdaje">
+    <div class="head"><h2 class="h h2">Najnovejše izdaje</h2><a class="btn o" href="/storitve/izdaje/">Vse izdaje →</a></div>
     <div class="rel">{% for r in collections.izidi | head(4) %}
-      <a class="box" href="{{ r.data.povezava or r.data.apple_music or '/storitve/izidi/' }}"{% if r.data.povezava or r.data.apple_music %} target="_blank" rel="noopener"{% endif %}>{% if r.data.naslovnica %}<img src="{{ r.data.naslovnica }}" alt="{{ r.data.izvajalec }} – {{ r.data.title }}" loading="lazy">{% endif %}<b>{{ r.data.title }}</b><span>{{ r.data.izvajalec }}</span><em>{{ r.data.tip }} · {{ (r.data.datum | ymd).slice(0, 4) }}</em></a>{% endfor %}
+      <a class="box" href="{{ r.data.povezava or r.data.apple_music or '/storitve/izdaje/' }}"{% if r.data.povezava or r.data.apple_music %} target="_blank" rel="noopener"{% endif %}>{% if r.data.naslovnica %}<img src="{{ r.data.naslovnica }}" alt="{{ r.data.izvajalec }} – {{ r.data.title }}" loading="lazy">{% endif %}<b>{{ r.data.title }}</b><span>{{ r.data.izvajalec }}</span><em>{{ r.data.tip }} · {{ (r.data.datum | ymd).slice(0, 4) }}</em></a>{% endfor %}
     </div>
   </section>
 
