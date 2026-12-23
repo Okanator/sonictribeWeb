@@ -162,3 +162,14 @@ footer .h{font-size:clamp(64px,13vw,200px);line-height:.85}
 .st span{display:block;font-size:13.5px;line-height:1.45;color:var(--mute)}
 @media(max-width:980px){.track{grid-template-columns:1fr;gap:10px}.arrow{margin-top:24px}}
 @media(max-width:520px){.ph:nth-child(1) .st,.ph:nth-child(3) .st{grid-template-columns:1fr}}
+
+/* najnovejše izdaje: ob prehodu z miško trije gumbi za poslušanje */
+.rel .box{padding:12px 12px 16px}
+.rel .cover{position:relative;border:3px solid var(--ink);overflow:hidden}
+.rel .cover img{border:0}
+.rel .links{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:14px;background:rgba(35,31,32,.88);opacity:0;transition:opacity .2s}
+.rel .box:hover .links,.rel .box:focus-within .links{opacity:1}
+.rel .links a{display:block;text-align:center;padding:11px 10px;border:3px solid #fff;color:#fff;text-decoration:none;font:700 14px/1 Antonio,sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:background .15s,border-color .15s}
+.rel .links a:hover,.rel .links a:focus-visible{background:var(--red);border-color:var(--red)}
+@media(hover:none){.rel .links{position:static;opacity:1;background:none;padding:10px 0 0;flex-direction:row;flex-wrap:wrap;gap:6px}.rel .cover{border:0}.rel .cover img{border:3px solid var(--ink)}.rel .links a{flex:1 1 0;padding:9px 4px;border-color:var(--ink);color:var(--ink);font-size:12px;letter-spacing:.04em}}
+.rel .links a:hover{transform:none;box-shadow:none}

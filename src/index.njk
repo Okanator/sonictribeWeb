@@ -63,7 +63,17 @@ layout: home.njk
   <section class="band wrap flush" id="izdaje">
     <div class="head"><h2 class="h h2">Najnovejše izdaje</h2><a class="btn o" href="/storitve/izdaje/">Vse izdaje →</a></div>
     <div class="rel">{% for r in collections.izidi | head(4) %}
-      <a class="box" href="{{ r.data.povezava or r.data.apple_music or '/storitve/izdaje/' }}"{% if r.data.povezava or r.data.apple_music %} target="_blank" rel="noopener"{% endif %}>{% if r.data.naslovnica %}<img src="{{ r.data.naslovnica }}" alt="{{ r.data.izvajalec }} – {{ r.data.title }}" loading="lazy">{% endif %}<b>{{ r.data.title }}</b><span>{{ r.data.izvajalec }}</span><em>{{ r.data.tip }} · {{ (r.data.datum | ymd).slice(0, 4) }}</em></a>{% endfor %}
+      {%- set q = (r.data.izvajalec ~ ' ' ~ r.data.title) | urlencode -%}
+      <div class="box">
+        <div class="cover">{% if r.data.naslovnica %}<img src="{{ r.data.naslovnica }}" alt="{{ r.data.izvajalec }} – {{ r.data.title }}" loading="lazy">{% endif %}
+          <div class="links" aria-label="Poslušaj {{ r.data.title }}">
+            <a href="{{ r.data.spotify or ('https://open.spotify.com/search/' ~ q) }}" target="_blank" rel="noopener">Spotify</a>
+            <a href="{{ r.data.apple_music or ('https://music.apple.com/si/search?term=' ~ q) }}" target="_blank" rel="noopener">Apple Music</a>
+            <a href="{{ r.data.youtube or ('https://www.youtube.com/results?search_query=' ~ q) }}" target="_blank" rel="noopener">YouTube</a>
+          </div>
+        </div>
+        <b>{{ r.data.title }}</b><span>{{ r.data.izvajalec }}</span><em>{{ r.data.tip }} · {{ (r.data.datum | ymd).slice(0, 4) }}</em>
+      </div>{% endfor %}
     </div>
   </section>
 

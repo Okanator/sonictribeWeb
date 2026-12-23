@@ -96,6 +96,8 @@ collections:
       - { name: body, label: O izvajalcu, widget: markdown, buttons: ['bold', 'italic', 'link'] }
       - { name: spotify, label: Spotify, widget: string, required: false }
       - { name: apple_music, label: Apple Music, widget: string, required: false }
+      - { name: spotify, label: Spotify, widget: string, required: false, hint: 'če je prazno, gumb odpre iskanje na Spotifyju' }
+      - { name: youtube, label: YouTube, widget: string, required: false, hint: 'če je prazno, gumb odpre iskanje na YouTubu' }
       - { name: youtube, label: YouTube, widget: string, required: false }
       - { name: deezer, label: Deezer, widget: string, required: false }
       - { name: instagram, label: Instagram, widget: string, required: false }
