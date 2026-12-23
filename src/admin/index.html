@@ -12,7 +12,14 @@
   <script src="https://unpkg.com/decap-cms@3.6.2/dist/decap-cms.js"></script>
   <script>
     // prijava teče prek iste domene, na kateri je stran (sonictribe.pages.dev ali sonictribe.net)
-    CMS.init({ config: { backend: { name: "github", repo: "Okanator/sonictribeWeb", branch: "main", base_url: location.origin, auth_endpoint: "api/auth" } } });
+    // privzeto: prijava z e-poštno kodo (Cloudflare Access); z GitHub računom: /admin/?github
+    var gh = /[?&]github\b/.test(location.search);
+    CMS.init({ config: { backend: { name: "github", repo: "Okanator/sonictribeWeb", branch: "main", base_url: location.origin, auth_endpoint: gh ? "api/auth" : "api/email-auth" } } });
+    if (!gh) new MutationObserver(function () {
+      document.querySelectorAll("button").forEach(function (b) {
+        if (/Login with GitHub/.test(b.textContent)) { b.lastChild.textContent = "Prijava z e-pošto"; }
+      });
+    }).observe(document.body, { childList: true, subtree: true });
   </script>
 </body>
 </html>
