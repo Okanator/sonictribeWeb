@@ -2,7 +2,7 @@
 title: "Drugi album – vinil in CD"
 datum: "2026"
 razvrscanje: "2026-09-16"
-kategorija: "Izid"
+kategorija: "Izdaja"
 izvajalec: "Batista Cadillac"
 velik_napis: "Batista Cadillac II"
 opis: "S Senidah na skladbi »Od početka«."

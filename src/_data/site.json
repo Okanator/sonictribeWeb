@@ -8,9 +8,9 @@
   "uvod": {
     "naslov": "Glasba za odre",
     "naslov_rdece": "in znamke.",
-    "podnaslov": "Booking · kampanje · management · izidi",
+    "podnaslov": "Booking · kampanje · management · izdaje",
     "besedilo": "Pripeljemo izvajalce na vaš oder in glasbo v vašo kampanjo. Za organizatorje, ki hočejo poln parket, in znamke, ki nočejo še enega pozabljivega jingla.",
-    "zig": "Izidi od 2017",
+    "zig": "Izdaje od 2017",
     "gumb_dogodek": "Organizirate dogodek?",
     "gumb_kampanja": "Iščete glasbo za kampanjo?",
     "slika": "/img/dosezki/batista-cadillac-krizanke-2026-web.jpg",
@@ -60,16 +60,16 @@
     },
     {
       "naslov": "Management in PR",
-      "opis": "Kariera izvajalca od prvega singla do velikih odrov: strategija, izidi, mediji in javni nastopi.",
+      "opis": "Kariera izvajalca od prvega singla do velikih odrov: strategija, izdaje, mediji in javni nastopi.",
       "gumb": "Pišite nam",
       "email": "st@sonictribe.net",
       "zadeva": "Management",
       "slika": "/img/izvajalci/masharik.jpg",
       "fokus": "50% 40%",
       "slug": "management-in-pr",
-      "besedilo": "Z izvajalci gradimo dolgoročne kariere. Skupaj načrtujemo izide, nastope in komunikacijo z mediji ter občinstvom, da glasba pride do ljudi, ki jim je namenjena.",
+      "besedilo": "Z izvajalci gradimo dolgoročne kariere. Skupaj načrtujemo izdaje, nastope in komunikacijo z mediji ter občinstvom, da glasba pride do ljudi, ki jim je namenjena.",
       "vkljucuje": [
-        "Strategija kariere in načrt izidov",
+        "Strategija kariere in načrt izdaj",
         "Odnosi z mediji",
         "Družbena omrežja in komunikacija",
         "Povezovanje z organizatorji in partnerji"
@@ -77,11 +77,11 @@
       "instagram": []
     },
     {
-      "naslov": "Izidi",
+      "naslov": "Izdaje",
       "opis": "Distribucija na vse glasbene platforme, kolektiranje avtorskih in sorodnih pravic ter druge založniške storitve – od prvega singla do vinilke.",
-      "gumb": "Pogovorimo se o izidu",
+      "gumb": "Pogovorimo se o izdaji",
       "email": "st@sonictribe.net",
-      "zadeva": "Izidi in distribucija",
+      "zadeva": "Izdaje in distribucija",
       "slika": "/img/uploads/mim_pravil_artwork4p1-3000-web.jpg",
       "fokus": "50% 50%",
       "slug": "izidi",
@@ -215,7 +215,7 @@
       "postavke": [
         {
           "naslov": "Distribucija",
-          "opis": "Digitalne platforme ter fizični izidi: vinil, CD, licenciranje."
+          "opis": "Digitalne platforme ter fizične izdaje: vinil, CD, licenciranje."
         },
         {
           "naslov": "Promocija in PR",

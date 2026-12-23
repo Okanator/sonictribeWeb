@@ -39,7 +39,7 @@ eleventyComputed:
   {% if s.slug == 'izidi' and collections.izidi.length %}
   <section class="st-pj-part st-kat-sec">
     <div class="st-pj-wrap">
-      <div class="st-pj-head"><h2 class="st-pj-h">Vsi izidi</h2><div class="st-pj-line"></div></div>
+      <div class="st-pj-head"><h2 class="st-pj-h">Vse izdaje</h2><div class="st-pj-line"></div></div>
       <div class="st-kat">
       {% for r in collections.izidi %}{% set y = (r.data.datum | ymd).slice(0, 4) %}{% set prev = collections.izidi[loop.index0 - 1] %}
         {% if loop.first or (prev.data.datum | ymd).slice(0, 4) != y %}<div class="st-kat-y">{{ y }}</div>{% endif %}
